@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friday Closing Checklist | Prototype</title>
+<style>
+:root{--navy:#16324f;--teal:#287271;--ink:#243746;--muted:#5b6875;--bg:#f3f6f8;--line:#d8e0e6;--white:#fff;--amber:#fff4d6;--green:#e5f4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:28px max(22px,calc((100% - 1120px)/2))}
+header h1{margin:0;font-size:clamp(1.7rem,4vw,2.4rem)}header p{margin:6px 0 0;color:#dbe7ef}
+main{max-width:1120px;margin:24px auto;padding:0 18px 44px}
+.notice{background:var(--amber);border:1px solid #ead9a7;border-radius:10px;padding:12px 15px;margin-bottom:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:0 2px 8px #16324f0b}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{font-weight:650;display:block;margin-bottom:5px}input,select,textarea{font:inherit;width:100%;border:1px solid #b9c7d1;border-radius:7px;padding:9px;background:white;color:var(--ink)}
+.progressline{height:12px;background:#e7edf1;border-radius:20px;overflow:hidden;margin:10px 0}.progressbar{height:100%;background:var(--teal);width:0%;transition:width .2s}
+.stats{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+.section{margin:18px 0 8px;color:var(--teal);font-size:1.05rem;font-weight:750}
+.task{display:grid;grid-template-columns:minmax(0,1fr) 190px 90px;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.task p{margin:0}.task small{display:block;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--teal);color:white}.secondary{background:#e8eef2;color:var(--navy)}.danger{background:#f8e8e8;color:#8b2626}
+footer{color:var(--muted);font-size:.88rem;text-align:center;margin-top:22px}
+@media(max-width:700px){.task{grid-template-columns:1fr}.task select{max-width:260px}.task input{max-width:180px}}
+@media print{header{padding:15px;background:white;color:#16324f;border-bottom:2px solid #16324f}header p{color:#333}body{background:white}.notice,.actions button{display:none}.panel{box-shadow:none;break-inside:avoid}.task{grid-template-columns:1fr 160px 80px}}
+</style>
+</head>
+<body>
+<header><h1>Friday Closing Checklist</h1><p>A simple workflow prototype for routine clinic end-of-day responsibilities</p></header>
+<main>
+<div class="notice"><strong>Prototype notice:</strong> This is a demonstration tool, not an approved clinic system or official patient record. Do not enter patient names, diagnoses, appointment details, or other sensitive information. Follow clinic policy.</div>
+<section class="panel">
+<h2 style="margin-top:0">Closing details</h2>
+<div class="meta">
+<div><label for="date">Date</label><input id="date" type="date"></div>
+<div><label for="staff">Staff initials (optional)</label><input id="staff" maxlength="6" placeholder="Initials only"></div>
+<div><label for="reviewer">Reviewer initials (optional)</label><input id="reviewer" maxlength="6" placeholder="Initials only"></div>
+</div>
+<h3>Completion overview</h3><div class="progressline"><div class="progressbar" id="bar"></div></div>
+<div class="stats"><span id="complete">0 complete</span><span id="follow">0 need follow-up</span><span id="remaining">13 remaining</span></div>
+</section>
+<section class="panel" id="tasks">
+<h2 style="margin-top:0">Closing tasks</h2>
+<div class="section">Prepare</div>
+<div class="task"><p>Confirm the final appointment/session has ended.</p><select aria-label="Status task 1"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 1" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Check that assigned end-of-day responsibilities are complete.</p><select aria-label="Status task 2"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 2" maxlength="6" placeholder="Initials"></div>
+<div class="section">Work areas</div>
+<div class="task"><p>Return shared supplies and equipment to designated locations.</p><select aria-label="Status task 3"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 3" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Clean and reset work areas according to clinic procedures.</p><select aria-label="Status task 4"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 4" maxlength="6" placeholder="Initials"></div>
+<div class="section">Records &amp; paperwork</div>
+<div class="task"><p>Confirm required closing paperwork is accounted for.</p><select aria-label="Status task 5"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 5" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Store documents using the clinic's approved process.</p><select aria-label="Status task 6"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 6" maxlength="6" placeholder="Initials"></div>
+<div class="section">Equipment &amp; facilities</div>
+<div class="task"><p>Power down or secure designated equipment as required.</p><select aria-label="Status task 7"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 7" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Check rooms and common areas for items left out or safety concerns.</p><select aria-label="Status task 8"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 8" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Dispose of waste and handle supplies according to clinic procedures.</p><select aria-label="Status task 9"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 9" maxlength="6" placeholder="Initials"></div>
+<div class="section">Security &amp; final review</div>
+<div class="task"><p>Secure workstations and log out of systems.</p><select aria-label="Status task 10"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 10" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Secure doors, cabinets, and restricted areas according to clinic policy.</p><select aria-label="Status task 11"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 11" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Identify incomplete items and document who will follow up.</p><select aria-label="Status task 12"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 12" maxlength="6" placeholder="Initials"></div>
+<div class="task"><p>Notify the designated supervisor of unresolved issues before leaving.</p><select aria-label="Status task 13"><option>Not started</option><option>In progress</option><option>Complete</option><option>Needs follow-up</option></select><input aria-label="Initials task 13" maxlength="6" placeholder="Initials"></div>
+<div style="margin-top:16px"><label for="notes">Non-sensitive follow-up notes</label><textarea id="notes" rows="3" placeholder="Describe an outstanding task without patient information."></textarea></div>
+</section>
+<section class="panel">
+<h2 style="margin-top:0">Finish and review</h2>
+<p>Review all items marked <strong>Needs follow-up</strong> with the designated supervisor. This prototype does not submit, transmit, or save checklist data.</p>
+<div class="actions"><button class="primary" onclick="window.print()">Print checklist</button><button class="secondary" onclick="resetForm()">Reset demo</button></div>
+</section>
+<footer>Capstone prototype • Local browser demonstration • No server connection or data storage</footer>
+</main>
+<script>
+const selects=[...document.querySelectorAll(".task select")];
+function update(){let done=selects.filter(s=>s.value==="Complete").length;let follow=selects.filter(s=>s.value==="Needs follow-up").length;let remain=selects.length-done;document.getElementById("complete").textContent=done+" complete";document.getElementById("follow").textContent=follow+" need follow-up";document.getElementById("remaining").textContent=remain+" remaining";document.getElementById("bar").style.width=(done/selects.length*100)+"%";}
+selects.forEach(s=>s.addEventListener("change",update));
+function resetForm(){document.querySelectorAll("input,textarea").forEach(e=>e.value="");selects.forEach(s=>s.selectedIndex=0);update();}
+document.getElementById("date").value=new Date().toISOString().slice(0,10);update();
+</script>
+</body></html>
